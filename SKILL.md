@@ -1,6 +1,6 @@
 ---
 name: plain-sheet
-description: プロジェクト・仕組み・自分のやっていることを、1枚の HTML シートにまとめる。紙と罫線の静かなスタイルで、図解（ワークフロー）・表・グラフ・カード・状態の札を組む。「1枚の HTML にまとめて」「図解して」「ワークフローを図にして」「プロジェクトの概要をシートにして」「plain-sheet で」と頼まれたときに使う。Use this to turn a project, workflow or system into a single, self-contained HTML sheet with diagrams, tables and charts — e.g. "make a one-page HTML overview", "diagram this workflow", "summarize my project as a sheet".
+description: Turn a project or workflow into a one-page HTML sheet with diagrams, tables and charts. 「1枚の HTML にまとめて」「図解して」「plain-sheet で」と頼まれたときに使う。
 ---
 
 # plain-sheet
