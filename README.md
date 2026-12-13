@@ -25,7 +25,9 @@ git clone https://github.com/kenichiota0711/plain-sheet.git ~/.claude/skills/pla
 
 ### claude.ai・Claude Desktop
 
-このリポジトリを zip でダウンロードし、設定の skill の画面からアップロードします。GitHub の zip は展開すると `plain-sheet-main` というフォルダになるので、フォルダ名を `plain-sheet` に直してから zip し直します。
+[Releases](https://github.com/kenichiota0711/plain-sheet/releases/latest) から `plain-sheet.zip` をダウンロードし、claude.ai のサイドバーの「Plugins」→「Add」→「Upload plugin」からアップロードします。先に、設定の Capabilities で「Code execution and file creation」をオンにしておきます。
+
+緑の「Code」ボタンの zip は使いません。展開したフォルダの名前が `plain-sheet-main` になり、skill の名前と合わないためです。
 
 ## 使い方
 
@@ -83,6 +85,18 @@ headless の Chrome で開き、本物の書体を読んだ状態で、図の箱
 
 測るのは崩れだけで、見た目の良し悪しは測りません。箱の左の余白や、図の外への描きはみ出しも見ていないので、`--shot page.png` で撮った画像を目でも確かめてください。
 
+## バージョン
+
+番号は `v<1桁目>.<2桁目>.<3桁目>` で、前の版で作ったシートに何が起きるかで上げる桁を決めます。変えたことは [Releases](https://github.com/kenichiota0711/plain-sheet/releases) に書きます。
+
+| 変えたこと | 上げる桁 |
+|---|---|
+| 誤字・説明文・測る道具の直し。シートの見た目は変わらない | 3桁目（v1.0.0 → v1.0.1） |
+| 部品・図・グラフを足す。前に作ったシートはそのまま | 2桁目（v1.0.1 → v1.1.0） |
+| クラス名や色の役割を変える。前に作ったシートが崩れるか、意味が変わる | 1桁目（v1.4.2 → v2.0.0） |
+
+claude.ai に入れたものは、アップロードした時点の写しです。新しい版が出たら、zip をダウンロードし直して入れ替えます。
+
 ## ライセンス
 
 MIT。書体の Inter と Noto Sans JP は Google Fonts から読み込みます（SIL Open Font License）。
@@ -94,10 +108,10 @@ MIT。書体の Inter と Noto Sans JP は Google Fonts から読み込みます
 plain-sheet is a Claude skill that turns a project, a workflow or your ongoing work into a single, self-contained HTML sheet: diagrams, tables, charts and cards in a quiet, paper-like style.
 
 - Install for Claude Code: `git clone https://github.com/kenichiota0711/plain-sheet.git ~/.claude/skills/plain-sheet`
-- For claude.ai or Claude Desktop, download this repository as a zip and upload it as a skill.
+- For claude.ai or Claude Desktop, download `plain-sheet.zip` from [Releases](https://github.com/kenichiota0711/plain-sheet/releases/latest) and upload it under Plugins → Add → Upload plugin (enable "Code execution and file creation" first). Do not use the green "Code" button's zip: its folder is named `plain-sheet-main`, which does not match the skill name.
 - Ask Claude, e.g. "Summarize this project as a one-page HTML sheet with plain-sheet."
 - Want your own colors? Clone the repository and edit the values in `:root` of `assets/plain-sheet.css`. `--accent-soft` and `--gen` are not derived from the other colors, so update them together with `--accent` and `--tint-4`. To change fonts, also replace the seven `font-family: "Inter", sans-serif` declarations and the Google Fonts `<link>` in the template.
-- For claude.ai, rename the unzipped folder from `plain-sheet-main` to `plain-sheet` before zipping it again.
+- Versions follow semantic versioning (`vMAJOR.MINOR.PATCH`); see Releases for what changed.
 - Fonts load from Google Fonts; offline, the browser falls back to a similar font.
 - `node scripts/measure.mjs <file.html>` checks the layout in headless Chrome (Node.js 22+ and Chrome).
 - The guidance files are written in Japanese; Claude writes the sheet in the language you ask in.
