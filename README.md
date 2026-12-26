@@ -1,7 +1,7 @@
 # plain-sheet
 
 プロジェクトや仕組み、自分のやっていることを、1枚の HTML シートにまとめる Claude の skill です。
-図解（ワークフロー）・表・グラフ・カードを、紙と罫線の静かなスタイルで組みます。
+図解（ワークフロー）・表・グラフ・カードを、薄いグレーと細い罫線の静かなスタイルで組みます。
 
 ![見本：週1回のニュースレターを AI と出す仕組み](images/cover.png)
 
@@ -45,14 +45,14 @@ Claude に、まとめたいことを渡して頼みます。
 
 | 変数 | 初期値 | 役割 |
 |---|---|---|
-| `--bg` | `#FAF8F2` | 地（紙の色） |
-| `--ink` | `#1B1A15` | 文字・人が決めたこと |
+| `--bg` | `#F5F5F5` | 地（薄いグレー） |
+| `--ink` | `#171717` | 文字・人が決めたこと |
 | `--accent` | `#008CAF` | 戻る線・いま見てほしい場所 |
 | `--accent-soft` | `#E1F1F6` | `--accent` を薄くした面（目印の面・確かめていない札） |
-| `--tint-1`〜`--tint-4` | ベージュの4段 | 面・線 |
-| `--gen` | `--tint-4` を 28% にした色 | AI や道具が生成したものの面 |
+| `--tint-1`〜`--tint-4` | グレーの4段 | 面・線 |
+| `--gen` | `--tint-4` を 21% の濃さにした色 | AI や道具が生成したものの面 |
 
-`--accent-soft` と `--gen` は、ほかの変数から計算していません。`--accent` や `--tint-4` を変えたら、この2つも合わせて書き換えます。全ての変数は [references/components.md](references/components.md) にあります。
+`--accent-soft`・`--tint-3`・`--gen` は、ほかの変数から計算していません。`--accent` を変えたら `--accent-soft` を、`--tint-4` を変えたら `--tint-3`（50% の濃さ）と `--gen`（21% の濃さ）を合わせて書き換えます。全ての変数は [references/components.md](references/components.md) にあります。
 
 書体を変えるときは、次の3つを書き換えます。
 
@@ -91,8 +91,8 @@ headless の Chrome で開き、本物の書体を読んだ状態で、図の箱
 
 | 変えたこと | 上げる桁 |
 |---|---|
-| 誤字・説明文・測る道具の直し。シートの見た目は変わらない | 3桁目（v1.0.0 → v1.0.1） |
-| 部品・図・グラフを足す。前に作ったシートはそのまま | 2桁目（v1.0.1 → v1.1.0） |
+| 誤字・説明文・測る道具の直し。新しく作るシートの見た目も変わらない | 3桁目（v1.0.0 → v1.0.1） |
+| 部品・図・グラフ・組み方の決まりを足す。色の値を変える。新しく作るシートの見た目は変わり、前に作ったシートはそのまま | 2桁目（v1.0.1 → v1.1.0） |
 | クラス名や色の役割を変える。前に作ったシートが崩れるか、意味が変わる | 1桁目（v1.4.2 → v2.0.0） |
 
 claude.ai に入れたものは、アップロードした時点の写しです。新しい版が出たら、zip をダウンロードし直して入れ替えます。
@@ -105,12 +105,12 @@ MIT。書体の Inter と Noto Sans JP は Google Fonts から読み込みます
 
 ## English
 
-plain-sheet is a Claude skill that turns a project, a workflow or your ongoing work into a single, self-contained HTML sheet: diagrams, tables, charts and cards in a quiet, paper-like style.
+plain-sheet is a Claude skill that turns a project, a workflow or your ongoing work into a single, self-contained HTML sheet: diagrams, tables, charts and cards in a quiet, light gray style.
 
 - Install for Claude Code: `git clone https://github.com/kenichiota0711/plain-sheet.git ~/.claude/skills/plain-sheet`
 - For claude.ai or Claude Desktop, download `plain-sheet.zip` from [Releases](https://github.com/kenichiota0711/plain-sheet/releases/latest) and upload it under Plugins → Add → Upload plugin (enable "Code execution and file creation" first). Do not use the green "Code" button's zip: its folder is named `plain-sheet-main`, which does not match the skill name.
 - Ask Claude, e.g. "Summarize this project as a one-page HTML sheet with plain-sheet."
-- Want your own colors? Clone the repository and edit the values in `:root` of `assets/plain-sheet.css`. `--accent-soft` and `--gen` are not derived from the other colors, so update them together with `--accent` and `--tint-4`. To change fonts, also replace the seven `font-family: "Inter", sans-serif` declarations and the Google Fonts `<link>` in the template.
+- Want your own colors? Clone the repository and edit the values in `:root` of `assets/plain-sheet.css`. `--accent-soft`, `--tint-3` and `--gen` are not derived from the other colors: update `--accent-soft` with `--accent`, and `--tint-3` (50%) and `--gen` (21%) with `--tint-4`. To change fonts, also replace the seven `font-family: "Inter", sans-serif` declarations and the Google Fonts `<link>` in the template.
 - Versions follow semantic versioning (`vMAJOR.MINOR.PATCH`); see Releases for what changed.
 - Fonts load from Google Fonts; offline, the browser falls back to a similar font.
 - `node scripts/measure.mjs <file.html>` checks the layout in headless Chrome (Node.js 22+ and Chrome).

@@ -5,7 +5,7 @@ description: Turn a project or workflow into a one-page HTML sheet with diagrams
 
 # plain-sheet
 
-1枚の HTML に、図解・表・グラフを並べて、プロジェクトや仕組みを説明する文書を作る。見た目は `assets/plain-sheet.css` で決まっている。紙の色の地・細い罫線・太字なし・色は役割の色だけ。
+1枚の HTML に、図解・表・グラフを並べて、プロジェクトや仕組みを説明する文書を作る。見た目は `assets/plain-sheet.css` で決まっている。薄いグレーの地・細い罫線・太字なし・色は役割の色だけ。
 
 ## 手順
 
@@ -33,16 +33,16 @@ description: Turn a project or workflow into a one-page HTML sheet with diagrams
 
 ## 色の意味
 
-色は飾りではなく、意味を持つ。凡例（`.legend`）にも同じ意味で書く。下の表の色の名前（ベージュ・水色）は初期の色で、色を変えたあとは役割で読む。
+色は飾りではなく、意味を持つ。凡例（`.legend`）にも同じ意味で書く。下の表の色の名前（グレー・水色）は初期の色で、色を変えたあとは役割で読む。
 
 | 見た目 | 意味 |
 |---|---|
 | 黒の枠（`.box-person`）・黒の札（`.st.done`） | 人が決めること・確かめたこと |
-| 濃いベージュの面（`.box-gen`・`--gen`） | AI や道具が生成するもの・暫定のもの |
+| 濃いグレーの面（`.box-gen`・`--gen`） | AI や道具が生成するもの・暫定のもの |
 | 白い箱・細い線（`.box`） | 仕組みの部品・置き場所 |
 | 地より少し濃い面・線なし（`.box-note`） | 仕組みについての説明（仕組みの一部ではないもの） |
-| ベージュの点線の枠（`.design`） | 設計の段階・まだ作っていないもの |
-| 水色の点線（`.flow-back`） | 戻る線（差し戻し・やり直し） |
+| グレーの点線の枠（`.design`） | 設計の段階・まだ作っていないもの |
+| 水色の点線（`.flow-back`） | 戻る線（差し戻し・やり直し）。添える文は、線の外側に置く |
 | 水色の札（`.st.unchecked`）・水色の面（`.aside`） | 確かめていないこと・いま見てほしい場所 |
 
 状態は札の3つ（`.st.done` 確かめた／`.st.design` 設計の段階／`.st.unchecked` 確かめていない）だけで表す。緑や赤など、ほかの色で状態を描かない。
@@ -51,7 +51,8 @@ description: Turn a project or workflow into a one-page HTML sheet with diagrams
 
 - 文書なので、見出し・リード・注釈・凡例・図の題は全て左揃え。中央揃えにしない
 - 太字を使わない。強調したいときは、文の位置と余白で示す
-- 図の地は紙の色のまま。図の後ろに白い面や枠を敷かない
+- 図の地は、文書の地の色のまま。図の後ろに白い面や枠を敷かない
+- 図の箱は、1つの部品を使い回す。大きさ・余白・矢印の長さを図の中で揃え、最も伝えたい工程の箱だけを高くする（`references/diagrams.md` の「1つの箱を使い回す」）
 - 図の下の注釈は一番小さい文字（`.figure-note`・`.note`）
 - 図の中の英字は頭文字だけ大文字にし、固有名詞は正式な表記（GitHub・Claude Code）にする。全て大文字にしない
 - 文書の言語は、ユーザーの言語に合わせる。日本語なら、本文は です・ます、見出しは体言止めか言い切りにする
@@ -63,4 +64,4 @@ description: Turn a project or workflow into a one-page HTML sheet with diagrams
 - 1つの文書だけ変える：2つ目の `<style>` に `:root { --accent: …; }` のように上書きを書く。1つ目の `<style>` は書き換えない
 - 全ての文書で変える：`assets/plain-sheet.css` の `:root` を書き換え、雛形の1つ目の `<style>` も同じ中身にする
 
-どちらでも、`--accent` を変えたら `--accent-soft` を、`--tint-4` を変えたら `--gen` を合わせて書き換える（ほかの変数から計算していないため）。値の役割は `references/components.md` の「値」にある。役割（地・文字・線・強調）の数は増やさない。
+どちらでも、`--accent` を変えたら `--accent-soft` を、`--tint-4` を変えたら `--tint-3` と `--gen` を合わせて書き換える（ほかの変数から計算していないため）。値の役割は `references/components.md` の「値」にある。役割（地・文字・線・強調）の数は増やさない。
