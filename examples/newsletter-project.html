@@ -40,6 +40,7 @@
   --section: 112px;
   --head-gap: 16px;
   --block-gap: 48px;
+  --figure-note-gap: 32px;
   --content: 1080px;
   --text: 640px;
   --edge: 40px;
@@ -58,6 +59,7 @@
     --fs-caption: 12px;
     --section: 72px;
     --block-gap: 32px;
+    --figure-note-gap: 24px;
     --edge: 20px;
   }
 }
@@ -120,7 +122,7 @@ figure { margin: 0 0 var(--block-gap); }
 .figcap .ttl { font-size: var(--fs-body); }
 .fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .fig svg { display: block; width: 100%; height: auto; min-width: 860px; }
-.figure-note { font-size: var(--fs-note); line-height: 1.7; color: var(--muted); max-width: var(--text); margin: 16px 0 0; }
+.figure-note { font-size: var(--fs-note); line-height: 1.7; color: var(--muted); max-width: var(--text); margin: var(--figure-note-gap) 0 0; }
 .scroll-hint { display: none; font-size: var(--fs-note); color: var(--muted); margin: 8px 0 0; }
 
 svg text { font-family: var(--font); fill: var(--ink); font-size: 13px; letter-spacing: 0.02em; }
